@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Birth of Time Zones — A Digital Artifact</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a0e00;
+    --paper: #f5edd6;
+    --aged: #e8d5a3;
+    --rust: #8b2c0a;
+    --gold: #b8860b;
+    --steel: #4a5568;
+    --smoke: #7a6a50;
+    --cream: #fdf6e3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    line-height: 1.8;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(180,160,100,0.12) 31px, rgba(180,160,100,0.12) 32px);
+  }
+  header { background: var(--ink); color: var(--aged); border-bottom: 6px double var(--gold); }
+  .header-rule { height: 3px; background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 10px, transparent 10px, transparent 16px); }
+  .masthead { text-align: center; padding: 60px 24px 40px; }
+  .masthead::before { content: "✦ ✦ ✦"; display: block; font-size: 0.8rem; letter-spacing: 12px; color: var(--gold); margin-bottom: 18px; }
+  .masthead h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 900; letter-spacing: -1px; line-height: 1.05; text-transform: uppercase; color: var(--aged); }
+  .masthead h1 em { display: block; font-size: clamp(1rem, 3vw, 1.7rem); font-style: italic; font-weight: 400; letter-spacing: 3px; color: var(--gold); margin-top: 10px; text-transform: none; }
+  .byline { margin-top: 28px; font-family: 'Special Elite', monospace; font-size: 0.78rem; letter-spacing: 3px; color: var(--smoke); text-transform: uppercase; }
+  nav { background: var(--rust); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+  nav ul { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; }
+  nav a { display: block; padding: 14px 20px; color: var(--aged); text-decoration: none; font-family: 'Special Elite', monospace; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; border-right: 1px solid rgba(255,255,255,0.1); transition: background 0.2s, color 0.2s; }
+  nav a:hover { background: var(--gold); color: var(--ink); }
+  main { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+  section { padding: 70px 0 40px; border-bottom: 1px solid var(--aged); }
+  section:last-child { border-bottom: none; }
+  .section-label { font-family: 'Special Elite', monospace; font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase; color: var(--rust); display: block; margin-bottom: 10px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 28px; }
+  h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--rust); margin: 36px 0 12px; }
+  p { margin-bottom: 20px; font-size: 1.02rem; }
+  .ornament { text-align: center; font-size: 1.2rem; color: var(--gold); letter-spacing: 10px; margin: 30px 0; }
+  blockquote { border-left: 5px solid var(--rust); background: var(--aged); margin: 36px 0; padding: 24px 32px; }
+  blockquote p { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic; margin-bottom: 10px; color: var(--ink); }
+  blockquote cite { font-size: 0.8rem; font-style: normal; letter-spacing: 1px; color: var(--smoke); font-family: 'Special Elite', monospace; }
+  .callout { background: var(--ink); color: var(--aged); padding: 30px 36px; margin: 36px 0; border: 2px solid var(--gold); }
+  .callout-label { font-family: 'Special Elite', monospace; font-size: 0.65rem; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 10px; }
+  .callout p { color: var(--aged); margin-bottom: 8px; }
+
+  /* FIGURES */
+  figure { margin: 36px 0; background: var(--ink); padding: 8px 8px 0; display: inline-block; width: 100%; box-shadow: 4px 4px 0 var(--smoke); }
+  figure img { width: 100%; display: block; filter: sepia(25%); min-height: 160px; object-fit: cover; background: #2a1a00; }
+  figcaption { font-family: 'Special Elite', monospace; font-size: 0.72rem; color: var(--aged); padding: 10px 12px 12px; line-height: 1.5; }
+
+  /* Float image */
+  .img-float { float: right; width: 42%; margin: 0 0 20px 28px; background: var(--ink); padding: 6px 6px 0; box-shadow: 4px 4px 0 var(--smoke); }
+  .img-float img { width: 100%; display: block; filter: sepia(25%); min-height: 180px; object-fit: cover; background: #2a1a00; }
+  .img-float figcaption { font-family: 'Special Elite', monospace; font-size: 0.65rem; color: var(--aged); padding: 8px 10px 10px; line-height: 1.4; }
+  .clearfix::after { content: ""; display: table; clear: both; }
+
+  /* Image pair */
+  .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 36px 0; }
+  .img-pair figure { margin: 0; }
+
+  /* Two col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 36px 0; }
+
+  /* Newspaper */
+  .newspaper { background: var(--paper); border: 1px solid #c8b070; padding: 30px 36px; margin: 36px 0; box-shadow: 3px 3px 0 #c8b070; transform: rotate(-0.5deg); }
+  .newspaper::before { content: attr(data-source); font-family: 'Special Elite', monospace; font-size: 0.6rem; letter-spacing: 3px; color: var(--smoke); text-transform: uppercase; display: block; border-bottom: 1px solid var(--smoke); margin-bottom: 12px; padding-bottom: 6px; }
+  .newspaper p { font-family: 'Libre Baskerville', serif; font-size: 0.9rem; font-style: italic; }
+
+  /* Stat cards */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 36px 0; }
+  .stat-card { background: var(--ink); color: var(--aged); padding: 24px 20px; text-align: center; border: 1px solid var(--gold); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--gold); display: block; line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-family: 'Special Elite', monospace; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--smoke); }
+
+  /* Timeline */
+  .timeline { position: relative; margin: 40px 0; }
+  .timeline-line { position: absolute; left: 50px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, var(--rust) 0, var(--rust) 8px, transparent 8px, transparent 14px); }
+  .timeline-item { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 36px; }
+  .timeline-year { flex-shrink: 0; width: 80px; text-align: right; padding-right: 8px; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--rust); padding-top: 2px; }
+  .timeline-dot { flex-shrink: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--rust); margin-top: 5px; border: 3px solid var(--cream); outline: 2px solid var(--rust); position: relative; z-index: 1; }
+  .timeline-dot.gold { background: var(--gold); outline-color: var(--gold); }
+  .timeline-content { flex: 1; }
+  .timeline-content strong { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--ink); display: block; margin-bottom: 4px; }
+  .timeline-content p { font-size: 0.93rem; margin-bottom: 0; color: var(--steel); }
+
+  /* Zone map */
+  .zone-map { width: 100%; max-width: 700px; margin: 36px auto; display: block; }
+
+  /* Sources */
+  .sources { font-size: 0.85rem; }
+  .sources li { margin-bottom: 10px; line-height: 1.5; }
+  .sources a { color: var(--rust); }
+
+  footer { background: var(--ink); color: var(--smoke); text-align: center; padding: 40px 24px; font-family: 'Special Elite', monospace; font-size: 0.72rem; letter-spacing: 2px; border-top: 4px double var(--gold); }
+  footer strong { color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .masthead h1, .masthead h1 em, .byline { animation: fadeUp 0.7s ease both; }
+  .masthead h1 em { animation-delay: 0.15s; }
+  .byline { animation-delay: 0.3s; }
+
+  @media (max-width: 620px) { .two-col, .img-pair { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) { .img-float { float: none; width: 100%; margin: 0 0 20px 0; } }
+  @media (max-width: 480px) { nav a { font-size: 0.62rem; padding: 12px 10px; } section { padding: 50px 0 30px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-rule"></div>
+  <div class="masthead">
+    <h1>The Birth of Time Zones<em>How the Railroad Remade American Time, 1870–1883</em></h1>
+    <p class="byline">A Digital Artifact &nbsp;·&nbsp; History 147 &nbsp;·&nbsp; 19th Century American History</p>
+  </div>
+  <div class="header-rule"></div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#chaos">Local Time</a></li>
+    <li><a href="#railroads">Railroads</a></li>
+    <li><a href="#solution">The Plan</a></li>
+    <li><a href="#two-noons">Day of Two Noons</a></li>
+    <li><a href="#reaction">Public Reaction</a></li>
+    <li><a href="#legacy">Legacy</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <span class="section-label">Introduction</span>
+    <h2>Before the Clock Was King</h2>
+
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Chicago_and_North_Western_Railway_depot%2C_Clinton%2C_Iowa%2C_1903.jpg/1200px-Chicago_and_North_Western_Railway_depot%2C_Clinton%2C_Iowa%2C_1903.jpg"
+           alt="A railroad depot in Clinton, Iowa, 1903"
+           onerror="this.style.height='200px';">
+      <figcaption>A railroad depot in Clinton, Iowa, 1903. Stations like this one were the front line of the time zone debate. The clock on the wall told passengers which train to catch, but in the 1870s no two railroads agreed on what it should say. — Source: Wikimedia Commons / Public Domain</figcaption>
+    </figure>
+
+    <p>You can glance at your phone right now and see the exact time shared by every business, school, and train station in your region. That feels ordinary. But for most of American history, time was purely local. Each town set its clocks to the moment the sun reached its highest point overhead. A city thirty miles east ran a different "noon" than the city to its west. Sharing a single clock across hundreds of miles would have seemed strange to most Americans before the 1880s.</p>
+
+    <p>What changed that? Not Congress. Not the President. Not scientists. <strong>The railroads changed it.</strong> Private companies whose trains were crossing a continent found the old patchwork of local times impossible to work with. This is the story of how a scheduling problem produced one of the biggest changes to daily life in American history.</p>
+
+    <div class="callout">
+      <span class="callout-label">Key Argument</span>
+      <p>Standard time zones in the United States were not a government invention or a scientific mandate. Private railroad companies created them in 1883, driven by commercial need. The public followed because the railroads moved their goods and connected their towns. Congress did not write this into federal law for another 35 years.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section id="chaos">
+    <span class="section-label">Part One</span>
+    <h2>A Nation of a Thousand Noons</h2>
+
+    <p>In the early and mid-19th century, every American city set its clocks by the sun. Each town tracked the moment the sun reached its highest point in the sky, what astronomers call <em>local mean solar time</em>. The Earth rotates 360 degrees every 24 hours, so each degree of longitude shifts solar time by four minutes. Two cities a few hundred miles apart could read very different "noons."</p>
+
+    <p>The result was hundreds of locally correct but mutually incompatible times. At 12:00 noon in Chicago, it was 12:07 in Indianapolis, 11:50 in St. Louis, 11:48 in Dubuque, and 11:27 in Omaha. Each city was right by its own measure. When people traveled by horse or boat, this caused no real trouble. A traveler moved slowly enough to adjust day by day.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="stat-num">144+</span><span class="stat-label">Local times in North America before 1883</span></div>
+      <div class="stat-card"><span class="stat-num">68+</span><span class="stat-label">Different time standards used by U.S. railroads by the early 1880s</span></div>
+      <div class="stat-card"><span class="stat-num">20</span><span class="stat-label">Time zones crossed on a trip from Boston to the West Coast</span></div>
+      <div class="stat-card"><span class="stat-num">4 min</span><span class="stat-label">Shift in solar time per degree of longitude</span></div>
+    </div>
+
+    <p>The railroads made this impossible. A locomotive could carry a passenger from New York to Chicago in under two days. The traveler was no longer drifting slowly through shifting sunlight. They were crossing dozens of local time boundaries at speed, and no two stations agreed on what the clock said.</p>
+
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/No-nb_bldsa_LC0159.jpg/1200px-No-nb_bldsa_LC0159.jpg"
+           alt="Train station clock, 19th century"
+           onerror="this.style.height='220px';">
+      <figcaption>A large public clock at a 19th-century train station. Station clocks like this one were the primary way most Americans checked the time before wristwatches became common. In cities served by multiple railroads, several clocks hung side by side, each reading a different "correct" time. — Source: Wikimedia Commons / Public Domain</figcaption>
+    </figure>
+
+    <blockquote>
+      <p>"The confusion of time standards was the source of unceasing annoyance and trouble."</p>
+      <cite>— New York Herald, 1883</cite>
+    </blockquote>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="railroads">
+    <span class="section-label">Part Two</span>
+    <h2>Iron Rails, Impossible Schedules</h2>
+
+    <div class="clearfix">
+      <figure class="img-float">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Completing_the_Pacific_Railroad.jpg/800px-Completing_the_Pacific_Railroad.jpg"
+             alt="The joining of the transcontinental railroad at Promontory Summit, 1869"
+             onerror="this.style.height='200px';">
+        <figcaption>The joining of the transcontinental railroad at Promontory Summit, Utah, May 10, 1869. A coast-to-coast rail line made the time problem impossible to ignore. — Source: Wikimedia Commons / Public Domain</figcaption>
+      </figure>
+
+      <p>The railroad industry grew fast after the Civil War. The Pacific Railway Act of 1862 funded a transcontinental line from the Missouri River to the Pacific. By 1865, roughly 35,000 miles of track crossed the country. By the 1880s, railroads moved passengers, mail, grain, cattle, coal, and manufactured goods on a scale that nothing else could match.</p>
+
+      <p>That growth created a scheduling disaster. Each railroad ran its trains on the local time of its home city. The New York Central used New York City time. The Pennsylvania Railroad used Philadelphia time. The Baltimore and Ohio used Baltimore time. As routes expanded, the tangle grew worse. Cities served by several railroads had to display multiple clocks, one per railroad, each reading a different "correct" time.</p>
+    </div>
+
+    <h3>The Problem in a Single City</h3>
+    <p>Buffalo, New York, shows how bad it got. Passengers at the Buffalo station faced three clocks on the wall. One showed New York City time. A second displayed Columbus time. A third showed local Buffalo solar time. A traveler had to know which railroad they were taking just to know which clock to read. Pittsburgh was worse. By the 1880s, that city's stations ran under <strong>six</strong> different time standards at once. Selling connecting tickets, signaling departures, and dispatching train crews had become nearly unworkable.</p>
+
+    <div class="newspaper" data-source="Iowa PBS — What Time Is It? Railroads Bring Standard Time">
+      <p>When it was noon solar time in Chicago, it was 12:07 in Indianapolis, Indiana; 11:50 in St. Louis, Missouri; 11:48 in Dubuque, Iowa; 11:41 in St. Paul, Minnesota; and 11:27 in Omaha, Nebraska.</p>
+    </div>
+
+    <h3>Safety: A Matter of Life and Death</h3>
+
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Accident_at_Mud_Run%2C_Pennsylvania%2C_1888.jpg/1200px-Accident_at_Mud_Run%2C_Pennsylvania%2C_1888.jpg"
+           alt="Train accident at Mud Run, Pennsylvania, 1888"
+           onerror="this.style.height='220px';">
+      <figcaption>A train accident at Mud Run, Pennsylvania, 1888. Rail collisions were a real and recurring danger in the 19th century. Scheduling errors caused by incompatible clock times contributed to several of these crashes, giving railroad executives a safety argument, not just a scheduling one, for pushing standard time. — Source: Wikimedia Commons / Public Domain</figcaption>
+    </figure>
+
+    <p>The confusion was not just inconvenient. It was dangerous. Without a shared time, coordinating trains on the same track meant guesswork. In August 1853, two trains hit head-on near Providence, Rhode Island. The crash was linked partly to crews working from different clock times. Fourteen passengers died. Disasters like that gave railroad executives a strong reason to push for a single standard.</p>
+
+    <p>The federal government was not going to fix this. Congress reviewed calls for national standard time in 1809, 1870, and again in 1872, and rejected them each time. Politicians did not want to appear to be dictating natural phenomena to voters. The railroads would have to act on their own.</p>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="solution">
+    <span class="section-label">Part Three</span>
+    <h2>William F. Allen and the Plan That Changed Everything</h2>
+
+    <div class="clearfix">
+      <figure class="img-float">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/William_Frederick_Allen.jpg/400px-William_Frederick_Allen.jpg"
+             alt="Portrait of William F. Allen"
+             onerror="this.style.height='220px';">
+        <figcaption>William F. Allen, the railroad industry insider who designed and pushed through the 1883 standard time plan. — Source: Wikimedia Commons / Public Domain</figcaption>
+      </figure>
+
+      <p>Calls for a solution had been building for years. In 1863, schoolmaster Charles F. Dowd published the first American proposal for a national railroad time-zone system. No one adopted it. Scientists including Cleveland Abbe of the U.S. Signal Corps and Canadian engineer Sandford Fleming published their own arguments through the 1870s. None moved from paper to practice.</p>
+
+      <p>The man who finally made it work was <strong>William F. Allen</strong>. He was not a scientist or a politician. He was secretary of the General Time Convention and managing editor of the <em>Traveler's Official Railway Guide</em>. He knew the scheduling problem from the inside, and he knew the railroad industry's politics.</p>
+
+      <p>In 1881, railroad officials asked Allen to study the issue. He built a plan that divided the United States and Canada into five time zones: Intercolonial, Eastern, Central, Mountain, and Pacific. Each zone centered on a standard meridian 15 degrees of longitude apart, equal to exactly one hour of solar time. Allen set the zone boundaries to match real cities and existing station locations, not geometric lines that might cut awkwardly through major hubs.</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>Allen's Strategy</h3>
+        <p>Allen knew the plan would fail without broad support. He gathered opinions from railroad engineers and officials through the Railway Guide before presenting to leadership. He told the railroads to act fast, before state legislators or the Naval Observatory imposed a different, less workable solution on them.</p>
+      </div>
+      <div>
+        <h3>The October Convention</h3>
+        <p>On October 11, 1883, railroad executives met at the Grand Pacific Hotel in Chicago for the General Time Convention. Allen laid out his plan. The majority voted yes. They set a date: Sunday, November 18, 1883. At noon, every railroad clock in the country would reset to the new standard. A telegraph signal from the Naval Observatory in Washington would mark the moment.</p>
+      </div>
+    </div>
+
+    <svg class="zone-map" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simplified map of the four U.S. time zones adopted in 1883">
+      <defs>
+        <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="700" height="320" fill="#1a0e00" rx="4"/>
+      <rect x="10"  y="30" width="163" height="240" fill="#5c1a0a" rx="2"/>
+      <rect x="173" y="30" width="163" height="240" fill="#7a3b10" rx="2"/>
+      <rect x="336" y="30" width="163" height="240" fill="#3d5a80" rx="2"/>
+      <rect x="499" y="30" width="191" height="240" fill="#2d6a4f" rx="2"/>
+      <rect x="10"  y="30" width="163" height="240" fill="url(#hatch)"/>
+      <rect x="173" y="30" width="163" height="240" fill="url(#hatch)"/>
+      <rect x="336" y="30" width="163" height="240" fill="url(#hatch)"/>
+      <rect x="499" y="30" width="191" height="240" fill="url(#hatch)"/>
+      <line x1="173" y1="30" x2="173" y2="270" stroke="#f5edd6" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="336" y1="30" x2="336" y2="270" stroke="#f5edd6" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="499" y1="30" x2="499" y2="270" stroke="#f5edd6" stroke-width="2" stroke-dasharray="6,4"/>
+      <text font-family="'Special Elite', monospace" font-size="15" fill="#f5edd6" text-anchor="middle" x="91"  y="140">EASTERN</text>
+      <text font-family="'Special Elite', monospace" font-size="15" fill="#f5edd6" text-anchor="middle" x="254" y="140">CENTRAL</text>
+      <text font-family="'Special Elite', monospace" font-size="15" fill="#f5edd6" text-anchor="middle" x="417" y="140">MOUNTAIN</text>
+      <text font-family="'Special Elite', monospace" font-size="15" fill="#f5edd6" text-anchor="middle" x="594" y="140">PACIFIC</text>
+      <text font-family="monospace" font-size="10" fill="rgba(245,237,214,0.5)" text-anchor="middle" x="91"  y="220">75th Meridian</text>
+      <text font-family="monospace" font-size="10" fill="rgba(245,237,214,0.5)" text-anchor="middle" x="254" y="220">90th Meridian</text>
+      <text font-family="monospace" font-size="10" fill="rgba(245,237,214,0.5)" text-anchor="middle" x="417" y="220">105th Meridian</text>
+      <text font-family="monospace" font-size="10" fill="rgba(245,237,214,0.5)" text-anchor="middle" x="594" y="220">120th Meridian</text>
+      <text x="350" y="18" font-family="'Special Elite', monospace" font-size="11" fill="#b8860b" text-anchor="middle" letter-spacing="3">THE FOUR RAILROAD TIME ZONES · ADOPTED NOVEMBER 18, 1883</text>
+      <rect x="2" y="2" width="696" height="316" fill="none" stroke="#b8860b" stroke-width="2" rx="4"/>
+    </svg>
+    <p style="text-align:center; font-family:'Special Elite',monospace; font-size:0.7rem; color:var(--smoke); margin-top:-20px; margin-bottom:30px;">The four standard time zones the railroads put in place in 1883. Each zone centered on a meridian set 15 degrees, or one hour, apart.</p>
+
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Chicago_and_Alton_Railroad_time_zones_map_1883.jpg/1200px-Chicago_and_Alton_Railroad_time_zones_map_1883.jpg"
+           alt="Chicago and Alton Railroad time zone map, 1883"
+           onerror="this.style.height='260px';">
+      <figcaption>A Chicago and Alton Railroad map from 1883 showing the proposed standard time zone boundaries. Allen bent these lines around real cities and stations rather than drawing them as pure geometry across the continent. — Source: Library of Congress / Wikimedia Commons / Public Domain</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="two-noons">
+    <span class="section-label">Part Four</span>
+    <h2>"The Day of Two Noons": November 18, 1883</h2>
+
+    <p>Sunday was chosen on purpose. It was the lightest day for rail traffic, giving station operators the best chance to reset clocks without wrecking active schedules. The United States Naval Observatory in Washington, D.C., and the Allegheny Observatory in Pittsburgh agreed to send synchronized telegraph signals. Every railroad station would have a clear moment to set its clocks.</p>
+
+    <p>That morning, crowds gathered at railroad depots and town squares across the country. They watched the large station clocks with curiosity and unease. What was about to happen had never happened before: a coast-to-coast reset of civil time, organized entirely by private companies.</p>
+
+    <div class="img-pair">
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Grand_Central_Depot_interior_c1880.jpg/800px-Grand_Central_Depot_interior_c1880.jpg"
+             alt="Interior of Grand Central Depot, New York, c. 1880"
+             onerror="this.style.height='220px';">
+        <figcaption>Interior of Grand Central Depot, New York, around 1880. Crowds like this one watched station clocks on November 18, 1883 to see time itself get reset. — Source: Wikimedia Commons / Public Domain</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Independence_Hall_Philadelphia_1876.jpg/800px-Independence_Hall_Philadelphia_1876.jpg"
+             alt="Independence Hall, Philadelphia, 1876"
+             onerror="this.style.height='220px';">
+        <figcaption>Independence Hall in Philadelphia, 1876. On November 18, 1883, a crowd gathered here to watch its famous clock tower be adjusted forward by 36 seconds to match Eastern Standard Time. — Source: Wikimedia Commons / Public Domain</figcaption>
+      </figure>
+    </div>
+
+    <div class="newspaper" data-source="Chicago Tribune, November 18, 1883">
+      <p>"At about a quarter to 12 o'clock, the great clock stopped... Nine minutes and thirty-two seconds later, it was reset to noon, as were clocks in other railroad stations and jewelers' shop windows. 'The general greeting on the street yesterday was, Have you the new time?'"</p>
+    </div>
+
+    <p>The name "Day of Two Noons" captured something genuinely strange. In the eastern part of each time zone, where local solar time ran <em>ahead</em> of the new standard, local noon arrived first. Bells rang and clocks struck twelve. Then, minutes later, the telegraph signal came in and the clocks went <em>back</em>. Noon was announced a second time. Two noons, one city, one day.</p>
+
+    <p>In New York City, the bells at St. Paul's Chapel rang twelve times and then, about four minutes later, rang again. Workers at Pennsylvania Railroad stations pulled down signs reading "Philadelphia Time" and put up signs reading "Standard Time." The New York Central Railroad was the first to formally adopt the new standard, resetting its clocks at 10 a.m. that morning to get ahead of the crowds.</p>
+
+    <div class="newspaper" data-source="New York Times, November 18, 1883">
+      <p>"Petersburg, Va., Nov. 18 — At noon today the city clock and the time pieces in different railroad offices here were set by the standard time received from Washington. Hereafter all trains from this city will run by the standard time, under the new schedule."</p>
+    </div>
+
+    <blockquote>
+      <p>"The Sun will be requested to rise and set by railroad time. People will have to marry by railroad time, and die by railroad time. Ministers will have to preach by railroad time — banks will open and close by railroad time."</p>
+      <cite>— The Indianapolis Sentinel, November 17, 1883</cite>
+    </blockquote>
+
+    <p>There was one notable moment of government friction. Attorney General Benjamin Brewster ruled that federal clocks could not be changed without an act of Congress. The superintendent of the Naval Observatory ignored the ruling and synchronized federal clocks along with everyone else. The government had quietly followed the railroads.</p>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="reaction">
+    <span class="section-label">Part Five</span>
+    <h2>A Nation Divided Over the Clock</h2>
+
+    <p>Public reaction to standard time was split. The divide showed something real in American life: those who saw the railroads as progress, and those who saw them as corporate power pushing into everyday life without permission.</p>
+
+    <h3>Acceptance: The Practical Majority</h3>
+    <p>Most Americans in railroad towns adopted the new standard quickly. They did it because the railroads carried their goods and connected their communities. Missing a train cost money. Merchants, traders, and travelers found one shared clock far easier than converting between competing local times.</p>
+    <p>Jewelers served as the timekeepers of 19th-century American towns, and they were among the fastest to adapt. In Burlington, Iowa, local jewelers contacted the Smithsonian Institution for the formula to set their clocks to Central Standard. They published the numbers in local newspapers so their neighbors could adjust.</p>
+
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Furman%27s_jewelry_store%2C_Detroit%2C_1880.jpg/1200px-Furman%27s_jewelry_store%2C_Detroit%2C_1880.jpg"
+           alt="Jewelry store in Detroit, 1880"
+           onerror="this.style.height='200px';">
+      <figcaption>A jewelry store in Detroit, Michigan, around 1880. Jewelers displayed the "official" time in their windows and were the first place most people went to set their pocket watches. After November 18, 1883, jewelers across the country updated their displays to standard railroad time. — Source: Wikimedia Commons / Public Domain</figcaption>
+    </figure>
+
+    <h3>Resistance: "Contrary to Nature"</h3>
+    <p>Not everyone moved so quickly. Some said they were being "robbed of their daylight." Corporate executives in distant cities, they argued, had no right to decide when the sun was at noon in their town. That reflected real anger at railroad companies reshaping daily life without any public vote.</p>
+    <p>Some reformers pushed for a single unified national time. Others wanted a 24-hour clock. Others simply refused. Detroit kept its own local time until 1900, creating 17 years of confusion for travelers crossing to Windsor, Ontario. Many towns kept two sets of times: "railroad time" at the depot and "God's time" everywhere else.</p>
+
+    <div class="callout">
+      <span class="callout-label">Did You Know?</span>
+      <p>Indianapolis fought the change hard enough that its daily Sentinel argued in print, the night before the switch, that citizens would have to "eat, sleep, work, and marry by railroad time." The point was clear: private companies were overriding the natural order, and nobody had voted for it.</p>
+      <p>Within a year of November 18, 1883, most American cities had adopted standard railroad time regardless.</p>
+    </div>
+
+    <h3>A Question of Power</h3>
+    <p>The resistance to standard time pointed at something bigger than clock hands. Americans were watching private corporations take on power that had once belonged to communities and the natural world. The railroad companies of the Gilded Age were among the largest businesses the country had ever produced. Their ability to restructure something as basic as the measurement of time, with no legislation and no public vote, showed exactly how much power they had.</p>
+    <p>The "Day of Two Noons" was not only about clocks. It was about who got to set the terms of daily life in an industrializing America.</p>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="legacy">
+    <span class="section-label">Part Six</span>
+    <h2>From Railroad Time to Federal Law, and the World</h2>
+
+    <p>The controversy faded fast. The practical advantages of standard time were too large to ignore. Businesses, schools, churches, and governments lined up their schedules with the new standard. Within a few years, the old patchwork of solar times had largely disappeared. Standard time had become simply <em>the</em> time.</p>
+
+    <p>The federal government, which had done nothing to create the system, finally made it law 35 years later. The <strong>Standard Time Act of 1918</strong> established the railroad time zones as federal law and placed them under the Interstate Commerce Commission. The 1918 act also introduced Daylight Saving Time, a contested move that Congress repealed in 1919 over a presidential veto. The debate over Daylight Saving would drag on for the rest of the century.</p>
+
+    <div class="img-pair">
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Royal_Observatory_Greenwich_2014.jpg/800px-Royal_Observatory_Greenwich_2014.jpg"
+             alt="Royal Observatory Greenwich, England"
+             onerror="this.style.height='220px';">
+        <figcaption>The Royal Observatory in Greenwich, England, established as the global Prime Meridian at the 1884 International Meridian Conference. The zone logic the U.S. railroads applied became the model for the world. — Source: Wikimedia Commons / CC BY-SA 4.0</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Standard_time_zones_of_the_world_%281924%29.jpg/1200px-Standard_time_zones_of_the_world_%281924%29.jpg"
+             alt="World standard time zones map, 1924"
+             onerror="this.style.height='220px';">
+        <figcaption>A world map of standard time zones from 1924. The 24-zone structure covering the globe today traces its logic directly to what American railroad executives voted on in Chicago in October 1883. — Source: Wikimedia Commons / Public Domain</figcaption>
+      </figure>
+    </div>
+
+    <h3>A Global Ripple</h3>
+    <p>The American railroad decision did not happen in isolation. In 1884, the International Meridian Conference met in Washington, D.C., and named Greenwich, England, as the global Prime Meridian. That set the zero point for worldwide timekeeping. The four-zone logic the railroads applied across the United States fit into a global framework of 24 hourly zones. A plan built in a Chicago hotel became the structure the entire planet still uses.</p>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <h3>Time as a Modern Idea</h3>
+    <p>The biggest change from November 18, 1883, was in how people thought about time. Before that day, time was local and tied to the sun. After it, time was mechanical and shared. It belonged to the schedule and the telegraph signal. Factories, schools, newspapers, offices, and governments all began coordinating on fixed clocks set across vast distances.</p>
+    <p>The synchronized workday, the global economy, and the timestamps on your text messages all rest on the same foundation the railroads built in the 1880s. The trains did not only move people across space. They moved all of us into a new way of counting time.</p>
+
+    <blockquote>
+      <p>"Before 1883, time was local, personal, and connected to nature. Afterward, it became industrial, mechanical, and universal."</p>
+      <cite>— Today in Railroad History</cite>
+    </blockquote>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <span class="section-label">Visual Timeline</span>
+    <h2>From Local Sun to Standard Clock</h2>
+    <p>The key events that transformed American timekeeping unfolded over two decades of railroad growth and government inaction.</p>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1853</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>A Deadly Collision</strong>
+          <p>Two trains collide head-on, partly because crews were working from different local times. Fourteen passengers die. The disaster makes the safety stakes of time confusion plain.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1862</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>Pacific Railway Act</strong>
+          <p>Congress funds the transcontinental railroad. The resulting burst of rail mileage makes the time problem acute within two decades.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1863</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>Dowd's Proposal</strong>
+          <p>Schoolmaster Charles F. Dowd publishes the first American proposal for a national railroad time zone system. No railroad adopts it.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1870s</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>Congress Refuses to Act</strong>
+          <p>Congress reviews proposals for national standard time in 1870 and 1872 and rejects both. The problem stays with private industry.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1881</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>Allen Commissioned</strong>
+          <p>The General Time Convention asks William F. Allen, editor of the <em>Traveler's Official Railway Guide</em>, to build a workable time-zone plan for the railroads.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">Oct. 1883</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>Grand Pacific Hotel Convention</strong>
+          <p>Railroad executives vote at the General Time Convention in Chicago to adopt Allen's plan. They set November 18, 1883 as the date for the switch.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">Nov. 18, 1883</div>
+        <div class="timeline-dot gold"></div>
+        <div class="timeline-content">
+          <strong>The Day of Two Noons ★</strong>
+          <p>At noon, synchronized telegraph signals reset railroad clocks across the continent to four standard time zones: Eastern, Central, Mountain, and Pacific. Some cities experience noon twice.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1884</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>International Meridian Conference</strong>
+          <p>In Washington, D.C., an international conference names Greenwich as the global Prime Meridian, extending the same zone logic across the whole planet.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1900</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>Detroit Finally Relents</strong>
+          <p>Detroit abandons local solar time and adopts standard time, 17 years after the railroads made the switch.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1918</div>
+        <div class="timeline-dot gold"></div>
+        <div class="timeline-content">
+          <strong>Standard Time Act ★</strong>
+          <p>Congress writes railroad time zones into federal law, 35 years after the railroads acted on their own. The act also introduces Daylight Saving Time for the first time in U.S. history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <span class="section-label">Bibliography</span>
+    <h2>Academic and Primary Sources</h2>
+    <ol class="sources">
+      <li>Library of Congress, Business Reference Services. "The Day of Two Noons — This Month in Business History." <em>Library of Congress Research Guides</em>. <a href="https://guides.loc.gov/this-month-in-business-history/november/day-of-two-noons" target="_blank">guides.loc.gov</a></li>
+      <li>National Museum of American History, Smithsonian Institution. "Time Zones: Synchronizing." <em>On Time</em> exhibition. <a href="https://americanhistory.si.edu/ontime/synchronizing/zones.html" target="_blank">americanhistory.si.edu</a></li>
+      <li>Library of Congress Law Library. "Whose Time is it Anyway? A Brief History of Standardized Time Zones in the United States." <em>In Custodia Legis</em> blog, November 2024. <a href="https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/" target="_blank">blogs.loc.gov</a></li>
+      <li>Bureau of Transportation Statistics, U.S. Department of Transportation. "History of Time Zones and Daylight Saving Time." <a href="https://www.bts.gov/explore-topics-and-geography/geography/geospatial-portal/history-time-zones-and-daylight-saving" target="_blank">bts.gov</a></li>
+      <li>Gordon, John Steele. "Standard Time: We All Live By What Happened on November 18, 1883." <em>American Heritage</em>, July/August 2001, pp. 22–23.</li>
+      <li><em>New York Times</em>. "Day of Two Noons" coverage (primary source), November 18, 1883. Reprinted at <a href="https://historymatters.gmu.edu/d/5748/" target="_blank">History Matters, George Mason University</a>.</li>
+      <li>Iowa PBS / Iowa Pathways. "What Time is It? Railroads Bring Standard Time." Adapted from Bonney, Margaret Atherton (ed.), <em>The Goldfinch</em>, vol. 5, no. 2, November 1983. <a href="https://www.iowapbs.org/iowapathways/mypath/2584/what-time-it-railroads-bring-standard-time" target="_blank">iowapbs.org</a></li>
+      <li><em>Trains</em> magazine. "How Railroads Standardized Time in the U.S." <a href="https://www.trains.com/trn/railroads/history/how-railroads-standardized-time-in-the-us/" target="_blank">trains.com</a></li>
+      <li>Ramirez, Ainissa. "What Happened the Day the U.S. Adopted Standardized Time Zones." <em>TIME</em>, November 18, 2019. <a href="https://time.com/5730146/standardized-time/" target="_blank">time.com</a></li>
+      <li>Union Pacific Railroad Museum. "Time is of the Essence… or the Railroad?" Curator's Corner. <a href="https://www.uprrmuseum.org/uprrm/exhibits/curators-corner/standard-time/index.htm" target="_blank">uprrmuseum.org</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="header-rule" style="margin-bottom:24px; max-width:300px; margin-left:auto; margin-right:auto;"></div>
+  <strong>The Birth of Time Zones in the United States, 1870s–1880s</strong><br><br>
+  A Digital Artifact &nbsp;·&nbsp; History 147 &nbsp;·&nbsp; Edmonds College<br>
+  All written content original. Images from public domain / Wikimedia Commons.<br>
+  Sources cited above. &nbsp;·&nbsp; Published in view-only mode.
+</footer>
+
+</body>
+</html>
